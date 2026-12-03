@@ -2,6 +2,10 @@
 
 An AI-powered Hyundai Assistant designed to provide intelligent, accurate, and context-aware responses to user queries using **Retrieval-Augmented Generation (RAG)** and Google's Gemini AI.
 
+## 🌐 Live Demo
+
+[Hyundai Assistant – Live Application](https://magical-platypus-5278d8.netlify.app/)
+
 ## 📌 Project Overview
 
 Hyundai Assistant is an intelligent chatbot that helps users find information related to Hyundai vehicles through natural-language conversations.

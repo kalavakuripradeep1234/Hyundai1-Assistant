@@ -1,200 +1,138 @@
-# 🚗 Hyundai Assistant – AI-Powered RAG Chatbot
+# Hyundai Automotive AI Assistant (RAG)
 
-An AI-powered Hyundai Assistant designed to provide intelligent, accurate, and context-aware responses to user queries using **Retrieval-Augmented Generation (RAG)** and Google's Gemini AI.
+An AI-powered automotive assistant that helps users explore Hyundai vehicle information by answering questions using uploaded Hyundai PDF brochures.
 
 ## 🌐 Live Demo
 
 [Hyundai Assistant – Live Application](https://magical-platypus-5278d8.netlify.app/)
 
-## 📌 Project Overview
+## 🚀 Project Overview
 
-Hyundai Assistant is an intelligent chatbot that helps users find information related to Hyundai vehicles through natural-language conversations.
+Hyundai Automotive AI Assistant is a Retrieval-Augmented Generation (RAG) application designed to provide accurate, brochure-based information about Hyundai vehicles.
 
-The system uses a RAG-based approach to retrieve relevant information from a knowledge base and generate meaningful responses using a Large Language Model (LLM).
+Users can upload vehicle brochures, and the AI assistant retrieves relevant information from those documents to answer questions.
 
-Instead of depending only on general AI knowledge, the assistant uses relevant retrieved information to provide context-aware answers.
-
-## 🎯 Project Objectives
-
-- Build an intelligent AI-powered Hyundai chatbot.
-- Implement Retrieval-Augmented Generation (RAG).
-- Provide answers based on Hyundai-related knowledge.
-- Integrate Google's Gemini API for AI-powered responses.
-- Improve response relevance using document retrieval.
-- Create a user-friendly conversational interface.
+The application is designed to avoid unsupported answers by grounding responses in the uploaded brochure content.
 
 ## ✨ Key Features
 
-- **AI-Powered Chat:** Interact with the assistant using natural language.
-- **RAG Integration:** Retrieve relevant information before generating answers.
-- **Gemini AI Integration:** Generate intelligent responses using Google's Gemini model.
-- **Context-Aware Responses:** Use retrieved information to answer user queries.
-- **Hyundai Knowledge Base:** Support Hyundai-related information and documentation.
-- **User-Friendly Interface:** Simple conversational experience.
+- User registration and login
+- Upload and manage Hyundai PDF brochures
+- Extract text from uploaded PDF documents
+- Generate embeddings for document content
+- Perform semantic search using vector similarity
+- AI-powered automotive question answering
+- Vehicle information and comparison
+- Context-based responses with brochure source references
 
-## 🧠 System Architecture
+## 🛠️ Technology Stack
 
-The application follows a Retrieval-Augmented Generation workflow.
+### Frontend
+- Next.js
+- React.js
+- TypeScript
+- Tailwind CSS
 
-```text
-       User Query
-           |
-           v
-    Query Processing
-           |
-           v
-   Knowledge Base Search
-           |
-           v
-   Relevant Information
-        Retrieval
-           |
-           v
-    Context Creation
-           |
-           v
-      Gemini AI
-           |
-           v
-   Response Generation
-           |
-           v
-      User Output
-```
+### Backend
+- Next.js API Routes
+- Node.js
 
-## ⚙️ Technologies Used
+### Database and Authentication
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Supabase Storage
+- pgvector
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend development |
-| Google Gemini API | AI response generation |
-| RAG | Knowledge retrieval and generation |
-| Vector Database | Semantic document retrieval |
-| HTML / CSS / JavaScript | User interface, if used |
-| Git & GitHub | Version control |
+### AI and RAG
+- Google Gemini API
+- Gemini Embeddings (`gemini-embedding-001`)
+- Gemini 2.5 Flash
+- Retrieval-Augmented Generation (RAG)
 
-*Update this table to match the actual technologies and libraries used in the implementation.*
+### Other Libraries and Tools
+- pdf-parse – PDF text extraction
+- react-markdown – Markdown rendering
+- remark-gfm – GitHub Flavored Markdown
+- lucide-react – Icons
+- Git and GitHub
 
-## 📂 Project Structure
+## 🧠 RAG Architecture
 
-```text
-hyundai-assistant/
-│
-├── backend/
-│   └── Backend source code
-│
-├── frontend/
-│   └── Frontend source code
-│
-├── data/
-│   └── Knowledge base documents
-│
-├── README.md
-├── requirements.txt
-├── .env.example
-└── .gitignore
-```
+1. **Document Upload:** Users upload Hyundai vehicle PDF brochures.
+2. **Text Extraction:** PDF content is extracted using pdf-parse.
+3. **Text Chunking:** Extracted content is divided into smaller chunks.
+4. **Embedding Generation:** Gemini converts text chunks into vector embeddings.
+5. **Vector Storage:** Embeddings are stored in Supabase PostgreSQL using pgvector.
+6. **Semantic Retrieval:** Relevant document chunks are retrieved based on the user's question.
+7. **AI Response:** Gemini generates an answer using the retrieved brochure information.
+8. **Source Reference:** Responses include brochure source references.
 
-*The folder structure above is illustrative. Adjust it to match your actual repository.*
+## 🏗️ Project Architecture
 
-## 🚀 Installation and Setup
+- Next.js App Router – Application interface and API routes
+- `/api/documents/upload` – PDF upload and indexing
+- `/api/chat` – AI chat and RAG retrieval
+- Supabase – Authentication, storage and database
+- Google Gemini – Embeddings and AI-generated responses
 
-### 1. Clone the Repository
+## ⚙️ Environment Variables
 
-```bash
-git clone https://github.com/YOUR_USERNAME/hyundai-assistant.git
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd hyundai-assistant
-```
-
-### 3. Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### 4. Activate the Virtual Environment
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-**Mac/Linux:**
-
-```bash
-source venv/bin/activate
-```
-
-### 5. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 6. Configure Gemini API Key
-
-Create a `.env` file in the project root directory.
+Configure the following variables in your `.env.local` file:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+GEMINI_API_KEY=
 ```
 
-Get your API key from:
+**Important:** Never upload real API keys or secret credentials to GitHub.
 
-https://aistudio.google.com/apikey
+## 💻 Local Setup
 
-**Important:** Never upload your `.env` file or API key to GitHub.
+Clone the repository:
 
-### 7. Run the Application
+```bash
+git clone https://github.com/YOUR_USERNAME/hyundai-ai-assistant.git
+```
 
-Run the appropriate backend and frontend commands for your project configuration.
+Navigate into the project:
 
-## 🔄 How RAG Works
+```bash
+cd hyundai-ai-assistant
+```
 
-1. **Document Loading:** Hyundai-related documents are loaded into the system.
-2. **Text Splitting:** Documents are divided into smaller chunks.
-3. **Embedding Generation:** Text chunks are converted into vector embeddings.
-4. **Vector Storage:** Embeddings are stored in a vector database.
-5. **User Query:** The user submits a question.
-6. **Similarity Search:** The system retrieves relevant document chunks.
-7. **Prompt Creation:** Retrieved information is added to the Gemini prompt.
-8. **Answer Generation:** Gemini generates a response using the supplied context.
-9. **Output:** The assistant displays the generated response.
+Install dependencies:
 
-## 🔐 Environment Variables
+```bash
+npm install
+```
 
-| Variable | Description |
-|---|---|
-| GEMINI_API_KEY | Google Gemini API authentication key |
+Configure your `.env.local` file with the required credentials.
 
-## 🔮 Future Enhancements
+Start the development server:
 
-- Voice-based interaction.
-- Multilingual chatbot support.
-- Hyundai vehicle model comparisons.
-- Vehicle specifications and feature recommendations.
-- Improved document retrieval.
-- Conversation history.
-- Deployment to a cloud platform.
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+## 🎯 Project Objective
+
+To develop an intelligent automotive assistant that uses Retrieval-Augmented Generation to provide reliable Hyundai vehicle information from official PDF brochures, making vehicle research and comparison easier for customers.
 
 ## 👨‍💻 Developer
 
 **Pradeep**
 
-
+GitHub: Add your GitHub profile URL here.
 
 ## 📄 License
 
-This project is developed for educational and learning purposes.
-
----
-
-⭐ If you find this project interesting, consider giving the repository a star!
-
-**Hyundai Assistant – Making Vehicle Information Smarter with AI.**
+This project is developed for educational and demonstration purposes.

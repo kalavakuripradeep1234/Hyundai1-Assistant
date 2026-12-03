@@ -131,7 +131,7 @@ To develop an intelligent automotive assistant that uses Retrieval-Augmented Gen
 
 **Pradeep**
 
-GitHub: Add your GitHub profile URL here.
+https://github.com/kalavakuripradeep1234/Hyundai1-Assistant
 
 ## 📄 License
 
